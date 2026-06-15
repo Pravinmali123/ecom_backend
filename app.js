@@ -6,7 +6,7 @@ var logger = require('morgan');
 const cors = require("cors");
 
 const mongoose = require("mongoose")
-mongoose.connect("mongodb://localhost:27017/ecommerce")
+mongoose.connect("mongodb+srv://pravinmali24899_db_user:Pravinmali123@cluster0.c5enqcs.mongodb.net/ecommerce?retryWrites=true&w=majority&appName=Cluster0")
 .then(()=>{
   console.log("mongoose connected");
   
