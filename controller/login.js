@@ -1,4 +1,5 @@
-const login = require('../model/login')
+// const login = require('../model/login')
+const login = require('../model/register')
 const jwt = require("jsonwebtoken")
 const bcrypt = require('bcrypt')
 
