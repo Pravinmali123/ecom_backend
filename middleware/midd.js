@@ -1,20 +1,49 @@
-const jwt = require('jsonwebtoken')
+const jwt = require("jsonwebtoken");
 
+exports.authCheck = async (
+req,
+res,
+next
+)=>{
 
-exports.authCheck = async(req , res , next) => {
-    try {
-        const token = req.headers.authorization
-        console.log(token);
-        if(!token) throw new Error('Attach token')
-        const tokenVerify = jwt.verify(token , 'point')
-        if(!tokenVerify) throw new Error('Invalid token')
+try{
 
-        next()
-        
-    } catch (error) {
-        res.status(400).json({
-            status: "Fail",
-            message: error.message,
-        });
-    }
+const token =
+req.headers.authorization;
+
+if(!token){
+
+throw new Error(
+"Please Login"
+);
+
 }
+
+const tokenVerify =
+jwt.verify(
+token,
+"point"
+);
+
+req.user =
+tokenVerify;
+
+next();
+
+}
+
+catch(error){
+
+res.status(401)
+.json({
+
+status:"Fail",
+
+message:
+error.message
+
+});
+
+}
+
+};
