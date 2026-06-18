@@ -1,56 +1,84 @@
-const mongoosse = require("mongoose")
-const data = new mongoosse.Schema({
-    payment_id: {
-    type: String
-  },
+const mongoose =
+require("mongoose");
 
-  name: {
-    type: String
-  },
+const data =
+new mongoose.Schema(
 
-  email: {
-    type: String
-  },
+{
 
-  mo_no: {
-    type: String
-  },
+user_id:{
 
-  address: {
-    type: String
-  },
+type:
+mongoose.Schema.Types.ObjectId,
 
-  total_price: {
-    type: Number
-  },
+ref:
+"register",
 
-  delivery_status: {
-
-    type: String,
-
-    default: "Processing"
-
-  },
-
-  products: [
-
-    {
-
-      productid: String,
-
-      product_name: String,
-
-      quantity: Number,
-
-      price: Number
-
-    }
-
-  ]
+required:true
 
 },
-{
-  timestamps: true
-});
 
-module.exports = mongoosse.model('order',data)
+payment_id:{
+type:String
+},
+
+name:{
+type:String
+},
+
+email:{
+type:String
+},
+
+mo_no:{
+type:String
+},
+
+address:{
+type:String
+},
+
+total_price:{
+type:Number
+},
+
+delivery_status:{
+
+type:String,
+
+default:
+"Processing"
+
+},
+
+products:[
+
+{
+
+productid:String,
+
+product_name:String,
+
+quantity:Number,
+
+price:Number
+
+}
+
+]
+
+},
+
+{
+
+timestamps:true
+
+}
+
+);
+
+module.exports =
+mongoose.model(
+"order",
+data
+);

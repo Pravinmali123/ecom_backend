@@ -1,11 +1,58 @@
-const express = require("express");
-const router = express.Router();
+const express =
+require("express");
 
-const order = require("../controller/order");
+const router =
+express.Router();
 
-router.get("/", order.getorder);
-router.post("/postorder", order.postorder);
-router.delete("/deleteorder/:id", order.deleteorder);
-router.patch("/editorder/:id", order.editorder);
+const order =
+require(
+"../controller/order"
+);
 
-module.exports = router;
+const auth =
+require(
+"../middleware/midd"
+);
+
+router.get(
+
+"/",
+
+auth.authCheck,
+
+order.getorder
+
+);
+
+router.post(
+
+"/postorder",
+
+auth.authCheck,
+
+order.postorder
+
+);
+
+router.delete(
+
+"/deleteorder/:id",
+
+auth.authCheck,
+
+order.deleteorder
+
+);
+
+router.patch(
+
+"/editorder/:id",
+
+auth.authCheck,
+
+order.editorder
+
+);
+
+module.exports =
+router;
